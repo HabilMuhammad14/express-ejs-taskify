@@ -1,0 +1,261 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #9EBEDE, #C9E4F6);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    transition: background 0.5s ease;
+}
+
+/* NAV */
+nav {
+    height: 64px;
+    padding: 0 24px;
+    background-color: #fff;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav h1 {
+    margin-left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+nav h1 img {
+    width: 40px;
+    height: 40px;
+    transition: transform 0.3s ease;
+}
+
+nav h1 img:hover {
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.main-content:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.main-content h1 {
+    font-size: 36px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0;
+    color: #444;
+}
+
+.main-content h1 img {
+    height: 40px;
+    width: 40px;
+    transition: transform 0.3s ease;
+}
+
+.main-content h1 img:hover {
+    transform: rotate(20deg) scale(1.1);
+}
+
+.main-content .description {
+    font-size: 18px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* INPUT TASK */
+.input-task {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.input-task input {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-task input:focus {
+    border-color: #4A90E2;
+    box-shadow: 0 0 8px rgba(74,144,226,0.4);
+}
+
+.input-task button {
+    padding: 12px 15px;
+    font-size: 16px;
+    border: none;
+    background: linear-gradient(135deg, #4A90E2, #357ABD);
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-task button:hover {
+    background: linear-gradient(135deg, #357ABD, #285680);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* TASK LIST */
+.tasks ul, .done ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tasks li, .done li {
+    background: #f9f9f9;
+    padding: 12px 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.tasks li:hover, .done li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* TASK BUTTON */
+.tasks li button {
+    background-color: #27ae60;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.tasks li button:hover {
+    background-color: #1e874b;
+    transform: scale(1.1);
+}
+
+/* DONE LIST */
+.done li {
+    background-color: #d4edda;
+    color: #155724;
+    border-left: 4px solid #27ae60;
+}
+
+/* OPTIONAL: Smooth scroll when new task added */
+.tasks li, .done li {
+    opacity: 0;
+    animation: fadeIn 0.3s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+
+
+
+@media screen and (max-width: 950px) {
+    .main-content {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .main-content h1 {
+        font-size: 28px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-content .description {
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .input-task {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .input-task input, .input-task button {
+        width: 100%;
+    }
+
+    .tasks li, .done li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .tasks li button {
+        align-self: flex-end;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    nav h1 {
+        font-size: 20px;
+        gap: 5px;
+    }
+
+    nav h1 img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .main-content h1 {
+        font-size: 24px;
+    }
+
+    .main-content .description {
+        font-size: 14px;
+    }
+
+    .input-task input, .input-task button {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .tasks li, .done li {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .tasks li button {
+        padding: 5px 10px;
+        font-size: 13px;
+    }
+}
+

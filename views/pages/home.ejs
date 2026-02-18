@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <h1><img src="images/to-do-list.png" alt="">Taskify</h1>
+    </nav>
+
+    <div class="main-content">
+        <h1>Nice to meet you, <%= title %> <img src="/images/goodbye.png" alt="">
+        </h1>
+        <p class="description">Bellow are all the tasks you need
+            to complete in order to activate your employment
+        </p>
+        <div class="input-task">
+            <input type="text" id="text">
+            <button id="btn" onclick="getData()">Add</button>
+        </div>
+        <div class="tasks">
+            <p>Task-list</p>
+            <ul id="list">
+
+            </ul>
+        </div>
+
+        <div class="done">
+            <p>Done: </p>
+            <ul id="done">
+
+            </ul>
+        </div>
+    </div>
+
+    
+
+
+    <script>
+        const btn = document.getElementById('btn')
+        const list = document.getElementById('list')
+        
+
+        async function getData(){
+            const text = document.getElementById('text').value
+            const res = await fetch("http://localhost:3000/home", {
+                method : "POST",
+                headers: {
+                    'Content-Type' : 'application/json'
+                },
+                body : JSON.stringify({
+                    message : text
+                })
+            })
+            const data = await res.json()
+            const li = document.createElement('li')
+            li.innerHTML = `${data.message} <button onclick="addDoneTask('${data.message}', this)">Done</button>`;
+            list.appendChild(li)
+            document.getElementById('text').value = '';
+
+        }
+
+        const donelist = document.getElementById('done')
+        function addDoneTask(data, btn) {
+            const li = document.createElement('li')
+            li.innerHTML = `${data}`
+            donelist.appendChild(li)
+            btn.parentElement.remove()   
+        }
+
+
+
+    </script>
+</body>
+</html>

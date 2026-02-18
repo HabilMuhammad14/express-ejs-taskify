@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taskify</title>
+<style>        
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #9EBEDE;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-page {
+    width: 800px;
+    max-width: 95%;
+    margin: 100px auto;
+    background-color: white;
+    padding: 10px;
+    border-radius: 15px;
+    display: flex;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.login-page img {
+    width: 40%;
+    max-width: 250px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.login-page .signed-section {
+    width: 60%;
+    padding: 20px;
+}
+
+.login-page .signed-section .form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 360px;
+    margin: auto;
+}
+
+.login-page .signed-section .form input {
+    height: 40px;
+    background-color: #F5F5F5;
+    border: 1px solid #DADADA;
+    padding: 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.login-page .signed-section .form input:focus {
+    border-color: #2973B2;
+    box-shadow: 0 0 8px rgba(41,115,178,0.3);
+    outline: none;
+    background-color: #fff;
+}
+
+.login-page .signed-section .form button {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    background-color: #2973B2;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.login-page .signed-section .form button:hover {
+    font-weight: bold;
+    background-color: #1F5C91;
+    transform: scale(1.05);
+}
+
+.login-page .signed-section h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #1F3B5F;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* === Responsive === */
+@media screen and (max-width: 900px) {
+    .login-page {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .login-page img {
+        width: 60%;
+        margin-bottom: 20px;
+    }
+
+    .login-page .signed-section {
+        width: 100%;
+        padding: 0;
+    }
+
+    .login-page .signed-section .form {
+        width: 90%;
+    }
+
+    .login-page .signed-section h1 {
+        font-size: 32px;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .login-page {
+        margin: 50px auto;
+        padding: 15px;
+    }
+
+    .login-page .signed-section .form input,
+    .login-page .signed-section .form button {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .login-page .signed-section h1 {
+        font-size: 28px;
+    }
+}
+
+</style>
+</head>
+<body>
+<section class="login-page">
+    <img src="images/Transhumans - Kiddo.png" alt="">
+    <section class="signed-section">
+        <div class="form">
+            <h1>Welcome to Taskify</h1>
+            <input type="text" name="username" id="username" placeholder="Masukkan Nama Anda">
+            <button id="btn">Mulai</button>
+        </div>
+    </section>
+</section>
+<script>
+const btn = document.getElementById('btn');
+
+btn.addEventListener('click', () => {
+    const usernameInput = document.getElementById('username');
+    const username = usernameInput.value.trim();
+    if(!username){
+        alert("Masukkan nama terlebih dahulu");
+        return;
+    }
+
+    // kirim ke server atau simpan di localStorage
+    fetch("http://localhost:3000/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            window.location.href = data.redirect; // arahkan ke halaman todo list
+        } else {
+            alert(data.message);
+        }
+    })
+    .catch(err => console.error(err));
+});
+</script>
+</body>
+</html>
